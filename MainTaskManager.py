@@ -5,9 +5,9 @@ from TaskManager import (
     ajouter_tache,
     afficher_taches,
     terminer_tache,
-    supprimer_tache
+    supprimer_tache,
+    modifier_tache
 )
-
 
 def main():
     taches = charger_taches()
@@ -18,7 +18,8 @@ def main():
         print("2. Afficher les tâches")
         print("3. Terminer une tâche")
         print("4. Supprimer une tâche")
-        print("5. Quitter")
+        print("5. Modifier une tâche")
+        print("6. Quitter")
 
         choix = input("Choisissez une option : ")
 
@@ -64,6 +65,22 @@ def main():
                 print("Veuillez saisir un nombre.")
 
         elif choix == "5":
+            afficher_taches(taches)
+
+            if not taches:
+                continue
+
+            try:
+                numero = int(input("Numéro de la tâche à modifier : "))
+                nouvelle_description = input("Nouvelle description : ")
+                if modifier_tache(taches, numero, nouvelle_description):
+                    print("Tâche modifiée avec succès !")
+                else:
+                    print("Numéro de tâche invalide.")
+            except ValueError:
+                print("Veuillez saisir un nombre.")
+
+        elif choix == "6":
             print("Au revoir !")
             break
 

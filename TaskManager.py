@@ -61,3 +61,15 @@ def supprimer_tache(taches, numero):
     taches.pop(numero - 1)
     sauvegarder_taches(taches)
     return True
+
+def modifier_tache(taches, numero, nouvelle_description):
+    if numero < 1 or numero > len(taches):
+        return False
+
+    if not nouvelle_description.strip():
+        return False
+
+    taches[numero - 1]["description"] = nouvelle_description.strip()
+
+    sauvegarder_taches(taches)
+    return True
