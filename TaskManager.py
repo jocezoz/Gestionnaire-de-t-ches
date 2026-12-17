@@ -1,4 +1,4 @@
-"fonction gestionnaire de tâches"
+"Task Manager fonctions"
 import json
 from pathlib import Path
 
@@ -6,7 +6,6 @@ FICHIER_TACHES = Path(__file__).parent / "taches.json"
 
 
 def charger_taches():
-    """Charge les tâches enregistrées."""
     if not FICHIER_TACHES.exists():
         return []
 
@@ -19,7 +18,6 @@ def charger_taches():
 
 
 def sauvegarder_taches(taches):
-    """Enregistre les tâches dans un fichier JSON."""
     with FICHIER_TACHES.open("w", encoding="utf-8") as fichier:
         json.dump(taches, fichier, ensure_ascii=False, indent=4)
 
@@ -38,7 +36,6 @@ def ajouter_tache(taches, description):
 
 
 def afficher_taches(taches):
-    """Affiche toutes les tâches."""
     if not taches:
         print("Aucune tâche enregistrée.")
         return
@@ -49,7 +46,6 @@ def afficher_taches(taches):
 
 
 def terminer_tache(taches, numero):
-    """Marque une tâche comme terminée."""
     if numero < 1 or numero > len(taches):
         return False
 
@@ -59,7 +55,6 @@ def terminer_tache(taches, numero):
 
 
 def supprimer_tache(taches, numero):
-    """Supprime une tâche."""
     if numero < 1 or numero > len(taches):
         return False
 

@@ -1,0 +1,75 @@
+"Main de Task Manager"
+
+from TaskManager import (
+    charger_taches,
+    ajouter_tache,
+    afficher_taches,
+    terminer_tache,
+    supprimer_tache
+)
+
+
+def main():
+    taches = charger_taches()
+
+    while True:
+        print("\n===== TASK MANAGER =====")
+        print("1. Ajouter une tâche")
+        print("2. Afficher les tâches")
+        print("3. Terminer une tâche")
+        print("4. Supprimer une tâche")
+        print("5. Quitter")
+
+        choix = input("Choisissez une option : ")
+
+        if choix == "1":
+            description = input("Description de la tâche : ")
+
+            if ajouter_tache(taches, description):
+                print("Tâche ajoutée avec succès !")
+            else:
+                print("La description ne peut pas être vide.")
+
+        elif choix == "2":
+            afficher_taches(taches)
+
+        elif choix == "3":
+            afficher_taches(taches)
+
+            if not taches:
+                continue
+
+            try:
+                numero = int(input("Numéro de la tâche à terminer : "))
+                if terminer_tache(taches, numero):
+                    print("Tâche marquée comme terminée !")
+                else:
+                    print("Numéro de tâche invalide.")
+            except ValueError:
+                print("Veuillez saisir un nombre.")
+
+        elif choix == "4":
+            afficher_taches(taches)
+
+            if not taches:
+                continue
+
+            try:
+                numero = int(input("Numéro de la tâche à supprimer : "))
+                if supprimer_tache(taches, numero):
+                    print("Tâche supprimée avec succès !")
+                else:
+                    print("Numéro de tâche invalide.")
+            except ValueError:
+                print("Veuillez saisir un nombre.")
+
+        elif choix == "5":
+            print("Au revoir !")
+            break
+
+        else:
+            print("Choix invalide. Réessayez.")
+
+
+if __name__ == "__main__":
+    main()
