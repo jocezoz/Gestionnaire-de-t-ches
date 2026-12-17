@@ -1,5 +1,4 @@
 "Main de Task Manager"
-
 from TaskManager import (
     charger_taches,
     ajouter_tache,
@@ -8,6 +7,8 @@ from TaskManager import (
     supprimer_tache,
     modifier_tache
 )
+
+
 
 def main():
     taches = charger_taches()
@@ -26,7 +27,25 @@ def main():
         if choix == "1":
             description = input("Description de la tâche : ")
 
-            if ajouter_tache(taches, description):
+            print("\nChoisissez une priorité :")
+            print("1. Haute")
+            print("2. Moyenne")
+            print("3. Basse")
+
+            choix_priorite = input("Votre choix : ")
+            priorites = {
+                "1": "Haute",
+               "2": "Moyenne",
+                "3": "Basse"
+            }
+
+            if choix_priorite not in priorites:
+                print("Priorité invalide.")
+                continue
+
+            priorite = priorites[choix_priorite]
+
+            if ajouter_tache(taches, description, priorite):
                 print("Tâche ajoutée avec succès !")
             else:
                 print("La description ne peut pas être vide.")
@@ -36,7 +55,6 @@ def main():
 
         elif choix == "3":
             afficher_taches(taches)
-
             if not taches:
                 continue
 
@@ -51,7 +69,6 @@ def main():
 
         elif choix == "4":
             afficher_taches(taches)
-
             if not taches:
                 continue
 
@@ -66,17 +83,17 @@ def main():
 
         elif choix == "5":
             afficher_taches(taches)
-
             if not taches:
                 continue
 
             try:
                 numero = int(input("Numéro de la tâche à modifier : "))
                 nouvelle_description = input("Nouvelle description : ")
+
                 if modifier_tache(taches, numero, nouvelle_description):
                     print("Tâche modifiée avec succès !")
                 else:
-                    print("Numéro de tâche invalide.")
+                    print("Numéro invalide ou description vide.")
             except ValueError:
                 print("Veuillez saisir un nombre.")
 

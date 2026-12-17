@@ -22,13 +22,17 @@ def sauvegarder_taches(taches):
         json.dump(taches, fichier, ensure_ascii=False, indent=4)
 
 
-def ajouter_tache(taches, description):
+def ajouter_tache(taches, description, priorite="Moyenne"):
     if not description.strip():
+        return False
+
+    if priorite not in ["Haute", "Moyenne", "Basse"]:
         return False
 
     taches.append({
         "description": description.strip(),
-        "terminee": False
+        "terminee": False,
+        "priorite": priorite
     })
 
     sauvegarder_taches(taches)
@@ -42,7 +46,13 @@ def afficher_taches(taches):
 
     for numero, tache in enumerate(taches, start=1):
         statut = "Terminée" if tache["terminee"] else "À faire"
-        print(f"{numero}. [{statut}] {tache['description']}")
+        priorite = tache.get("priorite", "Moyenne")
+
+        print(
+            f"{numero}. [{statut}] "
+            f"[Priorité : {priorite}] "
+            f"{tache['description']}"
+        )
 
 
 def terminer_tache(taches, numero):
@@ -62,6 +72,7 @@ def supprimer_tache(taches, numero):
     sauvegarder_taches(taches)
     return True
 
+
 def modifier_tache(taches, numero, nouvelle_description):
     if numero < 1 or numero > len(taches):
         return False
@@ -70,6 +81,5 @@ def modifier_tache(taches, numero, nouvelle_description):
         return False
 
     taches[numero - 1]["description"] = nouvelle_description.strip()
-
     sauvegarder_taches(taches)
     return True
