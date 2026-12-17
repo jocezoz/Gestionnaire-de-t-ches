@@ -83,3 +83,12 @@ def modifier_tache(taches, numero, nouvelle_description):
     taches[numero - 1]["description"] = nouvelle_description.strip()
     sauvegarder_taches(taches)
     return True
+
+def rechercher_tache(taches, mot_cle):
+    resultats = []
+
+    for numero, tache in enumerate(taches, start=1):
+        if mot_cle.lower() in tache["description"].lower():
+            resultats.append((numero, tache))
+
+    return resultats

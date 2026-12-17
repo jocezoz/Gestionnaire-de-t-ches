@@ -5,10 +5,9 @@ from TaskManager import (
     afficher_taches,
     terminer_tache,
     supprimer_tache,
-    modifier_tache
+    modifier_tache,
+    rechercher_tache
 )
-
-
 
 def main():
     taches = charger_taches()
@@ -21,6 +20,7 @@ def main():
         print("4. Supprimer une tâche")
         print("5. Modifier une tâche")
         print("6. Quitter")
+        print("7. Rechercher une tâche")
 
         choix = input("Choisissez une option : ")
 
@@ -100,7 +100,27 @@ def main():
         elif choix == "6":
             print("Au revoir !")
             break
+        elif choix == "7":
+            mot_cle = input("Mot à rechercher : ").strip()
 
+            if not mot_cle:
+                print("Veuillez saisir un mot.")
+                continue
+
+            resultats = rechercher_tache(taches, mot_cle)
+
+            if resultats:
+                print("\nRésultats de la recherche :")
+                for numero, tache in resultats:
+                    statut = "Terminée" if tache["terminee"] else "À faire"
+                    priorite = tache.get("priorite", "Moyenne")
+                    print(
+                        f"{numero}. [{statut}] "
+                        f"[Priorité : {priorite}] "
+                        f"{tache['description']}"
+                    )
+            else:
+                print("Aucune tâche correspondante trouvée.")
         else:
             print("Choix invalide. Réessayez.")
 
